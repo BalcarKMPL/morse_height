@@ -2,7 +2,7 @@ use std::{cmp::Ordering, fmt::Display};
 
 use crate::helper_types::Etiquette;
 
-#[derive(Debug, Clone, Copy, Hash)]
+#[derive(Debug, Clone, Copy)]
 pub struct CellLabel<E>(usize, E);
 
 impl<E: Etiquette> CellLabel<E> {
@@ -35,7 +35,7 @@ impl<E: Etiquette> Eq for CellLabel<E> {
 
 impl<E: Etiquette> PartialOrd for CellLabel<E> {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(comp(self, other))
+        Some(Ord::cmp(self, other))
     }
 }
 

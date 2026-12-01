@@ -1,8 +1,8 @@
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use debug_print::debug_println;
 
-use crate::{algebra::field::Field, complex::{Complex, FilteredComplex, PartialFilter}, helper_types::{Etiquette, TimeKeeper}};
+use crate::{algebra::field::Field, complex::{Complex, FilteredComplex, PartialFilter}, helper_types::Etiquette};
 
 pub struct Searcher;
 
@@ -15,27 +15,11 @@ impl Searcher {
         let mut stack = vec![(PartialFilter::new(&complex), vec![], vec![])];
         let mut smallest_height_so_far = None;
 
-        let time_keeper = TimeKeeper::new(60);
+        let t0 = Instant::now();
         while let Some((pf, k, mut b)) = stack.pop() {
             debug_println!();
             debug_println!("Currently trying:\n{}", pf);
             debug_assert!(pf.assert_filter_condition());
-
-            // let secs = time_keeper.duration_from_creation().as_secs_f32();
-            // time_keeper.on_ended_time(|| {
-            //     println!("Time elapsed [sec]: {}", secs);
-            //     println!("Filters checked: {}", counter);
-            //     match &smallest_height_so_far {
-            //         Some((h, best)) => {
-            //             println!("Min filter so far: {}", best);
-            //             println!("Min height so far: {}", *h);
-            //         },
-            //         None => println!("Min height so far: NONE"),
-            //     }
-                
-            //     println!("Currently trying:\n{}", &pf);
-            //     println!();
-            // });
 
             match FilteredComplex::try_from(pf) {
                 Ok(fc) => {
@@ -51,7 +35,7 @@ impl Searcher {
                     }
 
                     if smallest_height_so_far.as_ref().is_some_and(|(h, _)| *h <= searching_cap) {
-                        return smallest_height_so_far.map(|(h, pf)| (h, pf, counter, time_keeper.duration_from_creation())).unwrap();
+                        return smallest_height_so_far.map(|(h, pf)| (h, pf, counter, Instant::now().duration_since(t0))).unwrap();
                     }
                 },
                 Err(pf) => {
@@ -81,7 +65,7 @@ impl Searcher {
             }
         }
 
-        smallest_height_so_far.map(|(h, pf)| (h, pf, counter, time_keeper.duration_from_creation())).unwrap()
+        smallest_height_so_far.map(|(h, pf)| (h, pf, counter, Instant::now().duration_since(t0))).unwrap()
     }
 
     pub fn dimsep_exhaustive<'a, E: Etiquette, F: Field>(complex: &'a Complex<E, F>, searching_cap: usize) -> (usize, FilteredComplex<'a, E, F>, u128, Duration) {
@@ -91,21 +75,11 @@ impl Searcher {
         let mut stack = vec![PartialFilter::new(&complex)];
         let mut smallest_height_so_far = None;
 
-        let time_keeper = TimeKeeper::new(60);
+        let t0 = Instant::now();
         while let Some(pf) = stack.pop() {
             debug_println!();
             debug_println!("Currently trying:\n{}", pf);
             debug_assert!(pf.assert_filter_condition());
-
-            // time_keeper.on_ended_time(|| {
-            //     match &smallest_height_so_far {
-            //         Some((h, _)) => println!("Min height so far: {}", *h),
-            //         None => println!("Min height so far: NONE"),
-            //     }
-                
-            //     println!("Currently trying:\n{}", &pf);
-            //     println!();
-            // });
 
             match FilteredComplex::try_from(pf) {
                 Ok(fc) => {
@@ -121,7 +95,7 @@ impl Searcher {
                     }
 
                     if smallest_height_so_far.as_ref().is_some_and(|(h, _)| *h <= searching_cap) {
-                        return smallest_height_so_far.map(|(h, pf)| (h, pf, counter, time_keeper.duration_from_creation())).unwrap();
+                        return smallest_height_so_far.map(|(h, pf)| (h, pf, counter, Instant::now().duration_since(t0))).unwrap();
                     }
                 },
                 Err(pf) => {
@@ -148,6 +122,6 @@ impl Searcher {
             }
         }
 
-        smallest_height_so_far.map(|(h, pf)| (h, pf, counter, time_keeper.duration_from_creation())).unwrap()
+        smallest_height_so_far.map(|(h, pf)| (h, pf, counter, Instant::now().duration_since(t0))).unwrap()
     }
 }

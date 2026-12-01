@@ -6,12 +6,6 @@ use crate::helper_types::Etiquette;
 pub struct ShortStr<const N: usize>([u8; N]);
 
 impl<const N: usize> ShortStr<N> {
-    pub const fn from_array(arr: [u8; N]) -> Self {
-        Self(arr)
-    }
-}
-
-impl<const N: usize> ShortStr<N> {
     pub fn new(str: &str) -> ShortStr<N> {
         let mut tab = [0; N];
 

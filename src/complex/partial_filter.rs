@@ -126,52 +126,6 @@ impl<'a, E: Etiquette, F: Field> PartialFilter<'a, E, F> {
         }
     }
 
-    // pub fn pairs_candidates(&self) -> impl Iterator<Item = (usize, usize)> {
-    //     // let d = self.cells.sequence().len();
-    //     self.complex.pairs_iter(self.cells.remaining(), self.working_tail_dim().unwrap())
-
-    //     // self.cells
-    //     //     .remaining_elements()
-    //     //     .shuffled_iter()
-    //     //     .map(|(j_idx, j)| (j_idx, *j))
-    //     //     .filter_map(|(j_idx, j)| {
-    //     //         let i = self.complex.matrix
-    //     //             .nonzero_entries_of_column(j)
-    //     //             .map(|(i, _)| i)
-    //     //             .filter(|i| 
-    //     //                 !self.is_pushed[*i]
-    //     //             )
-    //     //             .exactly_one().ok()?;
-    //     //         let i_idx = self.cells
-    //     //             .remaining_elements()
-    //     //             .iter()
-    //     //             .position(|v| *v == i)
-    //     //             .expect(
-    //     //                 "It should be here ehhhhh nfsjancksdnjfsdnc :<<<<<"
-    //     //             );
-    //     //         Some((i_idx, j_idx))
-    //     //     })
-    // }
-
-    // pub fn crits_candidates(&self) -> impl Iterator<Item = usize> {
-    //     // let d = self.cells.sequence().len();
-    //     self.complex.crits_iter(self.cells.remaining(), self.working_tail_dim().unwrap())
-
-    //     // self.cells
-    //     //     .remaining_elements()
-    //     //     .shuffled_iter()
-    //     //     .map(|(j_idx, j)| (j_idx, *j)) 
-    //     //     // (index in TwoSeqs, index in &[CellLabel] in complex)
-    //     //     .filter(|(_, j)|
-    //     //         self.complex.matrix
-    //     //             .nonzero_entries_of_column(*j)
-    //     //             .all(|(i, _)| 
-    //     //                 self.is_pushed[i]
-    //     //             )
-    //     //     )
-    //     //     .map(|(j_idx, _)| j_idx)
-    // }
-
     pub fn push_crit(&mut self, crit_idx: usize) {
         // println!("crit_idx = {}", crit_idx);
         // println!("{:?}", self.remaining_cells_by_dim);
