@@ -1,16 +1,16 @@
 use std::fmt::Debug;
 
-/// This struct emulates building a sequence (self.second()) 
-/// with elements of a set (self.first()) one by one.
+/// This struct emulates building a sequence (self.sequence()) 
+/// with elements of a set (self.remaining()) one by one.
 #[derive(Clone)]
 pub struct SequenceBuilder<T> {
-    buf: Box<[T]>,
-    split: usize,
+    tab: Box<[T]>,
+    len: usize,
 }
 
 impl<T> SequenceBuilder<T> {
-    pub fn new(buf: Box<[T]>) -> Self {
-        SequenceBuilder { buf, split: 0 }
+    pub fn new(tab: Box<[T]>) -> Self {
+        SequenceBuilder { tab, len: 0 }
     }
 
     pub fn len(&self) -> usize {
@@ -18,15 +18,15 @@ impl<T> SequenceBuilder<T> {
     }
 
     pub fn remaining(&self) -> &[T] {
-        &self.buf[self.split..]
+        &self.tab[self.len..]
     }
 
     pub fn sequence(&self) -> &[T] {
-        &self.buf[..self.split]
+        &self.tab[..self.len]
     }
 
     pub fn get_buffer(self) -> Box<[T]> {
-        self.buf
+        self.tab
     }
 }
 
@@ -39,8 +39,8 @@ impl<T: Debug> Debug for SequenceBuilder<T> {
 impl<T: Debug> SequenceBuilder<T> {
     pub fn push(&mut self, index: usize) {
         assert!(index < self.remaining().len(), "SequenceBuilder tried to push element with index = {}. {:?}", index, self);
-        self.buf.swap(self.split, self.split + index);
-        self.split += 1;
+        self.tab.swap(self.len, self.len + index);
+        self.len += 1;
     }
 }
 

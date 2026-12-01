@@ -1,7 +1,6 @@
 use std::fmt::Display;
-use itertools::Itertools;
 
-use crate::{algebra::{Matrix, field::Field}, complex::{CellLabel, ComplexBuilder, Simplex, SimplicialComplex}, helper_types::{Etiquette, IndexedChar, ShuffledIterable}};
+use crate::{algebra::{Matrix, field::Field}, complex::{CellLabel, ComplexBuilder}, helper_types::{Etiquette, IndexedChar}};
 
 #[derive(Debug, Clone)]
 pub struct Complex<E: Etiquette, F: Field> {
@@ -30,28 +29,6 @@ impl<E: Etiquette, F: Field> TryFrom<ComplexBuilder<E, F>> for Complex<E, F> {
         }
 
         Ok(Self { cell_labels, matrix })
-    }
-}
-
-impl<const N: usize, E: Etiquette, F: Field> From<SimplicialComplex<E, N>> for Complex<Simplex<E, N>, F> {
-    fn from(value: SimplicialComplex<E, N>) -> Self {
-        let mut builder = ComplexBuilder::new();
-
-        for simplex in value.into_toplexes() {
-            for coface in simplex.faces() {
-                builder.push_cell(coface.into());
-                for (face, coeff) in coface.boundary_with_coeff() {
-                    builder.push_boundary(coface.into(), face.into(), match coeff {
-                        1 => F::one(),
-                        -1 => -F::one(),
-                        0 => F::zero(),
-                        _ => unreachable!("simplicies can have only 1, 0 and -1 for boundary coefficients")
-                    });
-                }
-            }
-        }
-
-        builder.try_into().expect("Simplicial complex always have squared boundary equal to zero")
     }
 }
 
@@ -103,64 +80,6 @@ impl<E: Etiquette, F: Field> Complex<E, F> {
 
     pub fn cells(&self) -> &[CellLabel<E>] {
         self.cell_labels.as_slice()
-    }
-
-    pub fn crits_iter<'a>(&self, range: &'a [usize], crit_dim: usize) -> impl Iterator<Item = usize> {
-        // debug_println!("\t\tcrits_iter for {:?}", range);
-        let res = range
-            // .iter()
-            // .copied()
-            // .enumerate()
-            .shuffled_iter()
-            .map(|(i, j)| (i, *j))
-            .filter(move |(_i_idx, i)|
-                crit_dim == self.cell_labels.get(*i).unwrap().dim()
-            )
-            .filter(|(_j_idx, j)| 
-                range.iter().all(|i| 
-                    self.matrix.get(*i, *j).is_zero()
-                )
-            )
-            .map(|(j_idx, _j)| j_idx);
-        res
-    }
-
-    pub fn pairs_iter(&self, range: &[usize], tail_dim: usize) -> impl Iterator<Item = (usize, usize)> {
-        self.crits_iter(range, tail_dim)
-            .map(move |i_idx|
-                range
-                    // .iter()
-                    // .copied()
-                    // .enumerate()
-                    .shuffled_iter()
-                    .map(|(i, j)| (i, *j))
-                    .filter(move |(_j_idx, j)|
-                        !self.matrix.get(range[i_idx], *j).is_zero()
-                    )
-                    .filter(move |(_j_idx, j)| {
-                        let r_ii = range
-                            .iter()
-                            .copied()
-                            .filter(|ii| 
-                                !self.matrix.get(*ii, *j).is_zero()
-                            )
-                            .exactly_one();
-                        match r_ii {
-                            Ok(ii) => {
-                                assert!(ii == range[i_idx], 
-                                    "The only face of {} is at the same time {} and {} NFJKSNFJSNFJKND",
-                                    _j_idx, i_idx, ii
-                                );
-                                true
-                            },
-                            Err(_) => false,
-                        }     
-                    })
-                    .map(move |(j_idx, _j)|
-                        (i_idx, j_idx)
-                    )
-            )
-            .flatten()
     }
 
     pub fn dim(&self) -> usize {

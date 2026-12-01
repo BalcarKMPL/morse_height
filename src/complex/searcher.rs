@@ -7,7 +7,7 @@ use crate::{algebra::field::Field, complex::{Complex, FilteredComplex, PartialFi
 pub struct Searcher;
 
 impl Searcher {
-    pub fn new_coupled_exhaustive<'a, E: Etiquette, F: Field>(complex: &'a Complex<E, F>, searching_cap: usize) -> (usize, FilteredComplex<'a, E, F>, u128, Duration) {
+    pub fn new_coupled_exhaustive<'a, E: Etiquette, F: Field>(complex: &'a Complex<E, F>) -> (usize, FilteredComplex<'a, E, F>, u128, Duration) {
         let mut pairs = Vec::with_capacity(complex.pairs_cap());
         let mut crits = Vec::with_capacity(complex.crits_cap());
         let mut counter = 0;
@@ -32,10 +32,6 @@ impl Searcher {
                             }
                         },
                         None => smallest_height_so_far = Some((height, fc)),
-                    }
-
-                    if smallest_height_so_far.as_ref().is_some_and(|(h, _)| *h <= searching_cap) {
-                        return smallest_height_so_far.map(|(h, pf)| (h, pf, counter, Instant::now().duration_since(t0))).unwrap();
                     }
                 },
                 Err(pf) => {
@@ -68,7 +64,7 @@ impl Searcher {
         smallest_height_so_far.map(|(h, pf)| (h, pf, counter, Instant::now().duration_since(t0))).unwrap()
     }
 
-    pub fn dimsep_exhaustive<'a, E: Etiquette, F: Field>(complex: &'a Complex<E, F>, searching_cap: usize) -> (usize, FilteredComplex<'a, E, F>, u128, Duration) {
+    pub fn dimsep_exhaustive<'a, E: Etiquette, F: Field>(complex: &'a Complex<E, F>) -> (usize, FilteredComplex<'a, E, F>, u128, Duration) {
         let mut crits = Vec::with_capacity(complex.crits_cap());
         let mut counter = 0;
 
@@ -92,10 +88,6 @@ impl Searcher {
                             }
                         },
                         None => smallest_height_so_far = Some((height, fc)),
-                    }
-
-                    if smallest_height_so_far.as_ref().is_some_and(|(h, _)| *h <= searching_cap) {
-                        return smallest_height_so_far.map(|(h, pf)| (h, pf, counter, Instant::now().duration_since(t0))).unwrap();
                     }
                 },
                 Err(pf) => {
