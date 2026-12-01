@@ -21,5 +21,3 @@ Command that shows this instruction in terminal is:
 ```
 cargo r --release
 ```
-
-TEST
