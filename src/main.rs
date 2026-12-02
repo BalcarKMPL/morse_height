@@ -156,6 +156,7 @@ fn print_tutorial() {
     println!("\t- coupled - for algorithm visiting only eager coupled form filters");
     println!("\t- dimsort - for algorithm visiting all filters with cells sorted by dimension");
     println!("\t- both    - for running both algorithm");
+    println!("\t- verify  - for calculating height of filters provided in the article")
 }
 
 fn matrix_dunce_hat_verify<F: Field>() {

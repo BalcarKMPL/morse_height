@@ -15,7 +15,8 @@ Where `name` is one of the:
 And `mode` is one of the:
 - `coupled` which uses algorithm using eager coupled filters,
 - `dimsort` which uses algorithm using filters with cells sorted by dimension,
-- `both` which uses both algorithms and compares their results.
+- `both` which uses both algorithms and compares their results,
+- `verify` which calculates the height of the filters in the article.
 
 Command that shows this instruction in terminal is:
 ```
