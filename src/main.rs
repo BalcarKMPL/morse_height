@@ -43,6 +43,8 @@ fn main() {
             dimsort_alg("Matrix Dunce Hat", "1 s", complex);
         } else if mode == "both" {
             both_algs("Matrix Dunce Hat", "1 s", "1 s", complex);
+        } else if mode == "verify" {
+            
         } else {
             unreachable!()
         }
@@ -56,6 +58,8 @@ fn main() {
             dimsort_alg("Geometric Dunce Hat", "9 min", complex);
         } else if mode == "both" {
             both_algs("Geometric Dunce Hat", "80 s", "9 min", complex);
+        } else if mode == "verify" {
+
         } else {
             unreachable!()
         }
@@ -69,6 +73,8 @@ fn main() {
             dimsort_alg("Matrix Dunce Hat Squared", "123 h", complex);
         } else if mode == "both" {
             both_algs("Matrix Dunce Hat Squared", "97 h", "123 h", complex);
+        } else if mode == "verify" {
+            
         } else {
             unreachable!()
         }
@@ -77,8 +83,10 @@ fn main() {
 
 fn coupled_alg<E: Etiquette, F: Field>(name: &str, time: &str, complex: Complex<E, F>) {
     println!("Working on {name} with coupled form algorithm (ETA: {time})");
-    let (height, _, filters_count, duration) = Searcher::new_coupled_exhaustive(&complex);
+    let (height, filter, filters_count, duration) = Searcher::new_coupled_exhaustive(&complex);
 
+    println!();
+    println!("Minimal filter found: {}", filter);
     println!();
     println!("Morse height of {} = {}", name, height);
     println!();
@@ -89,8 +97,10 @@ fn coupled_alg<E: Etiquette, F: Field>(name: &str, time: &str, complex: Complex<
 
 fn dimsort_alg<E: Etiquette, F: Field>(name: &str, time: &str, complex: Complex<E, F>) {
     println!("Working on {name} with dimension sorted form algorithm (ETA: {time})");
-    let (height, _, filters_count, duration) = Searcher::dimsep_exhaustive(&complex);
+    let (height, filter, filters_count, duration) = Searcher::dimsort_exhaustive(&complex);
 
+    println!();
+    println!("Minimal filter found: {}", filter);
     println!();
     println!("Morse height of {} = {}", name, height);
     println!();
@@ -101,19 +111,22 @@ fn dimsort_alg<E: Etiquette, F: Field>(name: &str, time: &str, complex: Complex<
 
 fn both_algs<E: Etiquette, F: Field>(name: &str, time_coupled: &str, time_dimsort: &str, complex: Complex<E, F>) {
     println!("Working on {name} with coupled form algorithm (ETA: {time_coupled})");
-    let (height_couples, _filter_couples, filters_count_couples, duration_couples) = Searcher::new_coupled_exhaustive(&complex);
-    println!("Working on {name} with dimension separated form algorithm (ETA: {time_dimsort})");
-    let (height_dimsep, _filter_dimsep, filters_count_dimsep, duration_dimsep) = Searcher::dimsep_exhaustive(&complex);
+    let (height_coupled, filter_coupled, filters_count_coupled, duration_coupled) = Searcher::new_coupled_exhaustive(&complex);
+    println!("Working on {name} with dimension sorted form algorithm (ETA: {time_dimsort})");
+    let (height_dimsort, filter_dimsort, filters_count_dimsort, duration_dimsort) = Searcher::dimsort_exhaustive(&complex);
     
     println!();
-    assert_eq!(height_couples, height_dimsep);
-    println!("Morse height of {} = {}", name, height_couples);
+    println!("Minimal eager coupled filter found: {}", filter_coupled);
     println!();
-    println!("                 Coupled form time: {} s", duration_couples.as_secs());
-    println!("        Dimension sorted form time: {} s", duration_dimsep.as_secs());
+    println!("Minimal dimension sorder filter found: {}", filter_dimsort);
+    assert_eq!(height_coupled, height_dimsort);
+    println!("Morse height of {} = {}", name, height_coupled);
     println!();
-    println!("         Coupled form filter count: {}", filters_count_couples);
-    println!("Dimension sorted form filter count: {}", filters_count_dimsep);
+    println!("                 Coupled form time: {} s", duration_coupled.as_secs());
+    println!("        Dimension sorted form time: {} s", duration_dimsort.as_secs());
+    println!();
+    println!("         Coupled form filter count: {}", filters_count_coupled);
+    println!("Dimension sorted form filter count: {}", filters_count_dimsort);
 }
 
 fn print_tutorial() {

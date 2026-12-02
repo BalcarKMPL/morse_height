@@ -38,8 +38,8 @@ impl Searcher {
                     pf.all_pair_candidates(&mut pairs);
                     pf.all_crit_candidates(&mut crits);
 
-                    for pair in pairs.iter().filter(|p| !b.contains(*p)).rev() {
-                        if pf.not_admissible(pair.0, &k) { continue; }
+                    for pair in pairs.iter().filter(|(p1, p2)| !b.contains(&(pf.real_idx(*p1), pf.real_idx(*p2)))).rev() {
+                        // if pf.not_admissible(pair.0, &k) { continue; }
                         let mut pf2 = pf.clone();
                         pf2.push_pair(*pair);
                         stack.push((pf2, k.clone(), b.clone()));
@@ -64,7 +64,7 @@ impl Searcher {
         smallest_height_so_far.map(|(h, pf)| (h, pf, counter, Instant::now().duration_since(t0))).unwrap()
     }
 
-    pub fn dimsep_exhaustive<'a, E: Etiquette, F: Field>(complex: &'a Complex<E, F>) -> (usize, FilteredComplex<'a, E, F>, u128, Duration) {
+    pub fn dimsort_exhaustive<'a, E: Etiquette, F: Field>(complex: &'a Complex<E, F>) -> (usize, FilteredComplex<'a, E, F>, u128, Duration) {
         let mut crits = Vec::with_capacity(complex.crits_cap());
         let mut counter = 0;
 

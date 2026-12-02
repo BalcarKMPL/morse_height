@@ -14,9 +14,9 @@ pub fn geometric_dunce_hat<F: Field>() -> Complex<ShortStr<4>, F> {
     let f_edge = (1, "f").into();
     let g_edge = (1, "g").into();
     let h_edge = (1, "h").into();
-    let ade_triangle = (2, "aed").into();
+    let ade_triangle = (2, "ade").into();
     let aef_triangle = (2, "aef").into();
-    let bfg_triangle = (2, "bgf").into();
+    let bfg_triangle = (2, "bfg").into();
     let bgh_triangle = (2, "bgh").into();
     let ach_triangle = (2, "ach").into();
     let bcd_triangle = (2, "bcd").into();
