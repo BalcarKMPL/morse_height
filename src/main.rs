@@ -1,3 +1,5 @@
+#![warn(unused)]
+
 use crate::{algebra::{Z, field::Field}, complex::{Complex, Searcher}, examples::{geometric_dunce_hat, matrix_dunce_hat, matrix_dunce_hat_squared}, helper_types::Etiquette};
 
 mod algebra;
@@ -5,7 +7,18 @@ mod helper_types;
 mod complex;
 mod examples;
 
+const DETAILED_PRINT: bool = true;
 type F = Z<2>;
+
+#[macro_export]
+macro_rules! detailed_println {
+    ($($arg:tt)*) => {
+        if crate::DETAILED_PRINT {
+            std::println!($($arg)*);
+        }
+    };
+}
+
 
 fn main() {
     let (complex_name, mode) = {

@@ -1,6 +1,6 @@
 use std::str::FromStr;
 
-use crate::{algebra::field::Field, complex::{CellLabel, Complex, ComplexBuilder}, examples::matrix_from_01_matrix, helper_types::{IndexedChar, ShortStr}};
+use crate::{algebra::field::Field, complex::{CellLabel, Complex, ComplexBuilder}, helper_types::ShortStr};
 
 pub fn matrix_dunce_hat_squared<F: Field>() -> Complex<ShortStr<3>, F> {
     let m_array = [

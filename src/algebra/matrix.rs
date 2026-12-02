@@ -31,7 +31,6 @@ impl<T> Matrix<T> {
         (self.nof_rows(), self.nof_cols())
     }
 
-    // we can convert it into option unwrap (unchecked xD)
     fn ind(&self, row: usize, col: usize) -> usize {
         debug_assert!(row < self.nof_rows() && col < self.nof_cols(),
             "Tried to access element ({}, {}) of matrix of sizes {} x {}",
@@ -113,7 +112,6 @@ impl<T: Display> Matrix<T> {
     }
 }
 
-// BF : I assume this can be slow
 impl<T: Display> Display for Matrix<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         writeln!(
@@ -261,7 +259,6 @@ impl<F: Field> Matrix<F> {
     pub fn add_row_mult(&mut self, source: usize, target: usize, scalar: F) {
         debug_assert!(source < self.nof_rows());
         debug_assert!(target < self.nof_rows());
-        //         println!("adding row {source} multiplied by {scalar} to row {target}");
 
         for col in 0..self.row_len() {
             let coeff = scalar * (*self.get(source, col));
@@ -323,7 +320,6 @@ impl<F: Field> Matrix<F> {
     }
 
     pub fn dp_alg_1_naive(mut self) -> (Vec<BDPair>, Vec<Edge>) {
-        //         println!("----------------------------------------------------\nALGORITHM 1 NAIVE");
         let mut row_mask = vec![true; self.nof_rows()];
         let mut col_mask = vec![true; self.nof_cols()];
 
@@ -337,11 +333,6 @@ impl<F: Field> Matrix<F> {
                     self
                 )
             });
-            // //             println!(
-            //                 "entering the while loop, s : {s}, t : {t}, coeff : {coeff}, matrix :\n{}\nbd_pairs : {:?}",
-            //                 self.to_masked_string(&row_mask, &col_mask),
-            //                 bd_pairs
-            //             );
             debug_assert_eq!(coeff * (*self.get(s, t)), F::one());
 
             for y in ((t + 1)..self.nof_cols())
@@ -349,7 +340,6 @@ impl<F: Field> Matrix<F> {
                 .filter(|&y| *self.get(s, y) != F::zero())
                 .collect::<Vec<_>>()
                 .into_iter()
-            // fuck you borrow checker, i will do it in a better way anyway xD
             {
                 edges.push((t, y));
 
@@ -359,19 +349,12 @@ impl<F: Field> Matrix<F> {
             bd_pairs.push((s, t));
             row_mask[s] = false;
             col_mask[t] = false;
-            //             println!("end while loop");
         }
-        //         println!("bd_pairs last time : {:?}", bd_pairs);
-        // //         println!(
-        //             "matrix last time :\n{}",
-        //             self.to_masked_string(&row_mask, &col_mask)
-        //         );
-        //         println!("END ALGORITHM 1 NAIVE\n----------------------------------------------------");
+    
         (bd_pairs, edges)
     }
 
     pub fn dp_alg_2_naive(mut self) -> (Vec<BDPair>, Vec<Edge>) {
-        // println!("----------------------------------------------------\nALGORITHM 2 NAIVE");
         let mut row_mask = vec![true; self.nof_rows()];
         let mut col_mask = vec![true; self.nof_cols()];
 
@@ -379,11 +362,6 @@ impl<F: Field> Matrix<F> {
         let mut edges = Vec::<Edge>::new();
 
         while let Some((s, t)) = self.last_nonz_frst_nonz_col(&row_mask, &col_mask) {
-            // println!(
-            //     "entering the while loop, s : {s}, t : {t}, matrix :\n{}\nbd_pairs : {:?}",
-            //     self.to_masked_string(&row_mask, &col_mask),
-            //     bd_pairs
-            // );
             let coeff: F = self.get(s, t).inv().unwrap_or_else(|| {
                 panic!(
                     "M[{s}][{t}]={} is not invertible, matrix :\n {}",
@@ -391,8 +369,6 @@ impl<F: Field> Matrix<F> {
                     self
                 )
             });
-            // debug_assert_eq!(coeff * (*self.get(s, t)), F::one());
-            // println!("coeff : {coeff}");
 
             for x in (0..s)
                 .rev()
@@ -400,7 +376,6 @@ impl<F: Field> Matrix<F> {
                 .filter(|&x| *self.get(x, t) != F::zero())
                 .collect::<Vec<_>>()
                 .into_iter()
-            // fuck you borrow checker, i will do it in a better way anyway xD
             {
                 edges.push((s, x));
 
@@ -412,12 +387,6 @@ impl<F: Field> Matrix<F> {
             col_mask[t] = false;
         }
 
-        // println!("bd_pairs last time : {:?}", bd_pairs);
-        // println!(
-        //     "matrix last time :\n{}",
-        //     self.to_masked_string(&row_mask, &col_mask)
-        // );
-        // println!("END ALGORITHM 2 NAIVE\n----------------------------------------------------");
         (bd_pairs, edges)
     }
 

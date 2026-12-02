@@ -85,12 +85,10 @@ impl<'a, E: Etiquette, F: Field> PartialFilter<'a, E, F> {
 
         'outer: for ss_idx in 0..self.cells.remaining().len()  {
             let real_idx = self.cells.remaining()[ss_idx];
-            // debug_println!("Checking ({}, {}), so {}", ss_idx, real_idx, self.cells()[real_idx]);
             if self.complex.cells()[real_idx].dim() != dim {
                 continue;
             }
             for (i, _) in self.complex.matrix().nonzero_entries_of_column(real_idx) {
-                // debug_println!("\n {} is pushed = {}", i, self.is_pushed[i]);
                 if !self.is_pushed[i] {
                     continue 'outer;
                 }
@@ -127,9 +125,6 @@ impl<'a, E: Etiquette, F: Field> PartialFilter<'a, E, F> {
     }
 
     pub fn push_crit(&mut self, crit_idx: usize) {
-        // println!("crit_idx = {}", crit_idx);
-        // println!("{:?}", self.remaining_cells_by_dim);
-
         let real_crit_idx = self.cells.remaining()[crit_idx];
         self.is_pushed[real_crit_idx] = true;
         let dim = self.cells()[real_crit_idx].dim();
@@ -140,9 +135,6 @@ impl<'a, E: Etiquette, F: Field> PartialFilter<'a, E, F> {
     }
 
     pub fn push_pair(&mut self, (tail_idx, head_idx): (usize, usize)) {
-        // println!("pair_idx = ({}, {})", tail_idx, head_idx - 1);
-        // println!("{:?}", self.remaining_cells_by_dim);
-
         let real_tail_idx = self.cells.remaining()[tail_idx];
         self.is_pushed[real_tail_idx] = true;
         let tail_dim = self.cells()[real_tail_idx].dim();

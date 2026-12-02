@@ -75,7 +75,7 @@ impl<const N: Int> Neg for Z<N> {
 
     fn neg(self) -> Self::Output {
         Self {
-            val: (N - self.val),
+            val: (N - self.val) % N,
         }
     }
 }
@@ -150,8 +150,6 @@ impl<const N: Int> Field for Z<N> {
     }
 
     const ASSERT: Int = {
-        // THIS ASSERTIONS ARE OPTIMISED AWAY :<<<
-        // I DONT KNOW HOW TO FIX IT
         let is_modulus_big_enough = N >= 2;
         let o_modulus_squared = N.checked_mul(N);
         let is_modulus_small_enough = o_modulus_squared.is_some();
@@ -176,7 +174,7 @@ impl<const N: Int> Field for Z<N> {
                 return Self { val: i };
             }
         }
-        panic!("AAAAAAAAA DIDN'T FIND INVERSE OF {} IN Z_{}", self, N);
+        unreachable!("Linear search didn't find an inverse of {} in Z_{}", self, N);
     }
 }
 

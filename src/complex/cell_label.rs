@@ -1,8 +1,8 @@
-use std::{cmp::Ordering, fmt::Display};
+use std::{cmp::Ordering, fmt::{Display, Debug}};
 
 use crate::helper_types::Etiquette;
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Clone, Copy)]
 pub struct CellLabel<E>(usize, E);
 
 impl<E: Etiquette> CellLabel<E> {
@@ -46,6 +46,12 @@ impl<E: Etiquette> Ord for CellLabel<E> {
 }
 
 impl<E: Etiquette> Display for CellLabel<E> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.1.print(f)
+    }
+}
+
+impl<E: Etiquette> Debug for CellLabel<E> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         self.1.print(f)
     }

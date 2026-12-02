@@ -5,8 +5,8 @@ type Edge<E> = (E, E);
 #[derive(Debug, Clone)]
 pub struct DAG<E> {
     verts: Vec<Pair<E>>,
-    edges_1: Vec<Edge<E>>, // edges from the naive alg 1
-    edges_2: Vec<Edge<E>>, // edges from the naive alg 2
+    edges_1: Vec<Edge<E>>, // edges from the depth poset alg 1
+    edges_2: Vec<Edge<E>>, // edges from the depth poset alg 2
 }
 
 impl<E> Default for DAG<E> {
@@ -39,14 +39,6 @@ impl<E: PartialEq + Eq + Copy> DAG<E> {
         self.edges_1
             .iter()
             .filter_map(move |&(d, d_succ)| (d == self.verts[idx].1).then_some(d_succ))
-            // .map(move |d_succ: E| {
-            //     (0..self.nof_verts())
-            //         .filter(move |&idx| self.verts[idx].1 == d_succ)
-            //         .next()
-            //         .unwrap_or_else(
-            //             || panic!("If a pair with {:?} exists, then it has an index.", d_succ)
-            //         )
-            // })
             .filter_map(move |d_succ: E| {
                 (0..self.nof_verts())
                     .filter(move |&idx| self.verts[idx].1 == d_succ)
@@ -59,14 +51,6 @@ impl<E: PartialEq + Eq + Copy> DAG<E> {
         self.edges_2
             .iter()
             .filter_map(move |&(b, b_succ)| (b == self.verts[idx].0).then_some(b_succ))
-            // .map(move |b_succ| {
-            //     (0..self.nof_verts())
-            //         .filter(move |&idx| self.verts[idx].0 == b_succ)
-            //         .next()
-            //         .unwrap_or_else(
-            //             || panic!("If a pair with {:?} exists, then it has an index.", b_succ)
-            //         )
-            // })
             .filter_map(move |b_succ| {
                 (0..self.nof_verts())
                     .filter(move |&idx| self.verts[idx].0 == b_succ)
