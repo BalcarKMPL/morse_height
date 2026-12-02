@@ -2,12 +2,6 @@
 
 use crate::{algebra::{Z, field::Field}, complex::{Complex, FilteredComplex, PartialFilter, Searcher}, examples::{geometric_dunce_hat, matrix_dunce_hat, matrix_dunce_hat_squared}, helper_types::Etiquette};
 
-// TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO 
-// make UI for verify mode prettier
-// time all examples with the new algorithm
-// remove unused items listed by claude
-
-
 mod algebra;
 mod helper_types;
 mod complex;
