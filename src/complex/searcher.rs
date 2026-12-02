@@ -23,7 +23,7 @@ impl Searcher {
 
             match FilteredComplex::try_from(pf) {
                 Ok(fc) => {
-                    let height = fc.depth_poset_height();
+                    let height = fc.height();
                     counter += 1;
                     match &mut smallest_height_so_far {
                         Some((bh, _)) => {
@@ -111,7 +111,7 @@ impl Searcher {
 
             match FilteredComplex::try_from(pf) {
                 Ok(fc) => {
-                    let height = fc.depth_poset_height();
+                    let height = fc.height();
                     counter += 1;
                     match &mut smallest_height_so_far {
                         Some((bh, _)) => {
