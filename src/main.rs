@@ -176,8 +176,7 @@ fn matrix_dunce_hat_verify<F: Field>() {
     pf.push_crit(0);
     let fc = FilteredComplex::try_from(pf).expect("All cells should be in place");
 
-    println!("pf = {}", fc);
-    println!("height = {}", fc.height());
+    println!("partial filter of height = {}:\n{}", fc.height(), fc);
 }
 
 fn geometric_dunce_hat_verify<F: Field>() {
@@ -202,8 +201,7 @@ fn geometric_dunce_hat_verify<F: Field>() {
     pf.push_crit(0);
     let fc = FilteredComplex::try_from(pf).expect("All cells should be in place");
 
-    println!("pf = {}", fc);
-    println!("height = {}", fc.height());
+    println!("Partial Filter of height = {}:\n{}", fc.height(), fc);
 }
 
 fn matrix_dunce_hat_squared_verify<F: Field>() {
@@ -230,6 +228,5 @@ fn matrix_dunce_hat_squared_verify<F: Field>() {
     pf.push_crit(0);
     let fc = FilteredComplex::try_from(pf).expect("All cells should be in place");
 
-    println!("pf = {}", fc);
-    println!("height = {}", fc.height());
+    println!("Partial Filter of height = {}:\n{}", fc.height(), fc);
 }

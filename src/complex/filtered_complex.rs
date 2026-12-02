@@ -1,6 +1,11 @@
 use std::fmt::Display;
+use itertools::Itertools;
 
-use crate::{algebra::{Matrix, field::Field}, complex::{Complex, PartialFilter}, helper_types::{DAG, Etiquette}};
+use crate::{
+    algebra::{field::Field, Matrix},
+    complex::{Complex, PartialFilter},
+    helper_types::{Etiquette, DAG},
+};
 
 pub struct FilteredComplex<'a, E: Etiquette, F: Field> {
     ordering: Box<[usize]>,
@@ -16,7 +21,10 @@ impl<'a, E: Etiquette, F: Field> TryFrom<PartialFilter<'a, E, F>> for FilteredCo
         }
 
         let (complex, cells_order) = value.into();
-        Ok(Self { ordering: cells_order.get_buffer(), complex })
+        Ok(Self {
+            ordering: cells_order.get_buffer(),
+            complex,
+        })
     }
 }
 
@@ -27,7 +35,8 @@ impl<'a, E: Etiquette, F: Field> FilteredComplex<'a, E, F> {
         let (dim_indicies, sizes_by_dim): (Vec<usize>, Vec<usize>) = {
             let mut counts = vec![0usize; max_dim + 1];
 
-            let dim_indexes = self.ordering
+            let dim_indexes = self
+                .ordering
                 .iter()
                 .map(|i| self.complex.cells()[*i])
                 .map(|cell| {
@@ -40,7 +49,7 @@ impl<'a, E: Etiquette, F: Field> FilteredComplex<'a, E, F> {
 
             (dim_indexes, counts)
         };
-        
+
         let mut matricies = Vec::with_capacity(max_dim);
         for [nof_rows, nof_cols] in sizes_by_dim.array_windows() {
             matricies.push(Matrix::fill(*nof_rows, *nof_cols, F::zero()));
@@ -48,8 +57,13 @@ impl<'a, E: Etiquette, F: Field> FilteredComplex<'a, E, F> {
 
         for i in 0..self.complex.len() {
             for j in 0..self.complex.len() {
-                let coeff = *self.complex.matrix().get(self.ordering[i], self.ordering[j]);
-                if coeff.is_zero() { continue; }
+                let coeff = *self
+                    .complex
+                    .matrix()
+                    .get(self.ordering[i], self.ordering[j]);
+                if coeff.is_zero() {
+                    continue;
+                }
                 let d = self.complex.cells()[self.ordering[i]].dim();
 
                 *matricies[d].get_mut(dim_indicies[i], dim_indicies[j]) = coeff;
@@ -63,22 +77,28 @@ impl<'a, E: Etiquette, F: Field> FilteredComplex<'a, E, F> {
     // can be computed using the induced `depth poset`
     // we stick to this implementation due to performance reasons
     pub fn height(&self) -> usize {
-        self.matricies().into_iter().map(|matrix| {
-            let ( p1, b1) = matrix.dp_alg_1();
-            let (_p2, b2) = matrix.dp_alg_2();
+        self.matricies()
+            .into_iter()
+            .map(|matrix| {
+                let (p1, b1) = matrix.dp_alg_1();
+                let (_p2, b2) = matrix.dp_alg_2();
 
-            let dag = DAG::new(p1, b1, b2);
+                let dag = DAG::new(p1, b1, b2);
 
-            dag.longest_path_len()
-        }).max().unwrap_or(0)
+                dag.longest_path_len()
+            })
+            .max()
+            .unwrap_or(0)
     }
 }
 
 impl<'a, E: Etiquette, F: Field> Display for FilteredComplex<'a, E, F> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        for idx in &self.ordering {
-            write!(f, "{}, ", self.complex.cells()[*idx])?;
-        }
-        Ok(())
+        let cells = self.complex.cells();
+        write!(
+            f,
+            "[{}]",
+            self.ordering.iter().map(|&i| &cells[i]).format(", ")
+        )
     }
 }
