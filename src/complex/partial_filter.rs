@@ -113,7 +113,7 @@ impl<'a, E: Etiquette, F: Field> PartialFilter<'a, E, F> {
             match self.complex.matrix().nonzero_entries_of_column(real_head_idx).filter(|(i, _)| !self.is_pushed[*i]).exactly_one() {
                 Err(_) => continue 'outer,
                 Ok((real_tail_idx, _)) => {
-                    match self.complex.matrix().nonzero_entries_of_column(real_tail_idx).filter(|(i, _)| !self.is_pushed[*i]).next() {
+                    match self.complex.matrix().nonzero_entries_of_column(real_tail_idx).find (|(i, _)| !self.is_pushed[*i]){
                         Some(_) => continue 'outer,
                         None => {
                             result.push((self.cells.find_idx_of_remaining(&real_tail_idx).unwrap(), ss_head_idx));

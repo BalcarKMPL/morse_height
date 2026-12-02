@@ -13,7 +13,7 @@ impl Searcher {
         let mut crits = Vec::with_capacity(complex.crits_cap());
         let mut counter = 0;
 
-        let mut stack = vec![(PartialFilter::new(&complex), vec![], vec![])];
+        let mut stack = vec![(PartialFilter::new(complex), vec![], vec![])];
         let mut smallest_height_so_far = None;
 
         let t0 = Instant::now();
@@ -100,7 +100,7 @@ impl Searcher {
         let mut crits = Vec::with_capacity(complex.crits_cap());
         let mut counter = 0;
 
-        let mut stack = vec![PartialFilter::new(&complex)];
+        let mut stack = vec![PartialFilter::new(complex)];
         let mut smallest_height_so_far = None;
 
         let t0 = Instant::now();

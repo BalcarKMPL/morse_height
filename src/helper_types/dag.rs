@@ -41,8 +41,7 @@ impl<E: PartialEq + Eq + Copy> DAG<E> {
             .filter_map(move |&(d, d_succ)| (d == self.verts[idx].1).then_some(d_succ))
             .filter_map(move |d_succ: E| {
                 (0..self.nof_verts())
-                    .filter(move |&idx| self.verts[idx].1 == d_succ)
-                    .next()
+                    .find(move |&idx| self.verts[idx].1 == d_succ)
             })
     }
 
@@ -53,8 +52,7 @@ impl<E: PartialEq + Eq + Copy> DAG<E> {
             .filter_map(move |&(b, b_succ)| (b == self.verts[idx].0).then_some(b_succ))
             .filter_map(move |b_succ| {
                 (0..self.nof_verts())
-                    .filter(move |&idx| self.verts[idx].0 == b_succ)
-                    .next()
+                    .find(move |&idx| self.verts[idx].0 == b_succ)
             })
     }
 

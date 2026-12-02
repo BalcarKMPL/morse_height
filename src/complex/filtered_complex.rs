@@ -63,7 +63,7 @@ impl<'a, E: Etiquette, F: Field> FilteredComplex<'a, E, F> {
     // can be computed using the induced `depth poset`
     // we stick to this implementation due to performance reasons
     pub fn height(&self) -> usize {
-        self.matricies().into_iter().enumerate().map(|(_dim, matrix)| {
+        self.matricies().into_iter().map(|matrix| {
             let ( p1, b1) = matrix.dp_alg_1();
             let (_p2, b2) = matrix.dp_alg_2();
 

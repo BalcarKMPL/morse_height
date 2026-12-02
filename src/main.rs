@@ -1,4 +1,4 @@
-#![warn(dead_code)]
+#![deny(dead_code)]
 
 use crate::{algebra::{Z, field::Field}, complex::{Complex, FilteredComplex, PartialFilter, Searcher}, examples::{geometric_dunce_hat, matrix_dunce_hat, matrix_dunce_hat_squared}, helper_types::Etiquette};
 
