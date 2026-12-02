@@ -1,6 +1,14 @@
-#![warn(unused)]
+#![warn(dead_code)]
 
-use crate::{algebra::{Z, field::Field}, complex::{Complex, Searcher}, examples::{geometric_dunce_hat, matrix_dunce_hat, matrix_dunce_hat_squared}, helper_types::Etiquette};
+use crate::{algebra::{Z, field::Field}, complex::{Complex, FilteredComplex, PartialFilter, Searcher}, examples::{geometric_dunce_hat, matrix_dunce_hat, matrix_dunce_hat_squared}, helper_types::Etiquette};
+
+// TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO 
+// make UI for verify mode prettier
+// time all examples with the new algorithm
+// correct Example ?.? in README
+// add a paragraph in README about why we use depth poset
+// remove unused items listed by claude
+
 
 mod algebra;
 mod helper_types;
@@ -24,7 +32,7 @@ fn main() {
     let (complex_name, mode) = {
         let args = std::env::args().collect::<Vec<_>>();
         let complex_names = ["matrix_dunce_hat", "geometric_dunce_hat", "matrix_dunce_hat_squared"];
-        let modes = ["coupled", "dimsort", "both"];
+        let modes = ["coupled", "dimsort", "both", "verify"];
         if args.len() < 3 { 
             print_tutorial(); 
             return;
@@ -39,7 +47,7 @@ fn main() {
         }
         if !modes.contains(&args[2].as_str()) {
             println!("Entered invalid mode.");
-            println!("Valid modes: coupled, dimsort, both");
+            println!("Valid modes: coupled, dimsort, both, verify");
             println!("Name entered: {}", args[2].as_str());
             println!("For full tutorial, run");
             println!("cargo r --release");
@@ -57,7 +65,7 @@ fn main() {
         } else if mode == "both" {
             both_algs("Matrix Dunce Hat", "1 s", "1 s", complex);
         } else if mode == "verify" {
-            
+            matrix_dunce_hat_verify::<F>();
         } else {
             unreachable!()
         }
@@ -72,7 +80,7 @@ fn main() {
         } else if mode == "both" {
             both_algs("Geometric Dunce Hat", "80 s", "9 min", complex);
         } else if mode == "verify" {
-
+            geometric_dunce_hat_verify::<F>();
         } else {
             unreachable!()
         }
@@ -87,7 +95,7 @@ fn main() {
         } else if mode == "both" {
             both_algs("Matrix Dunce Hat Squared", "97 h", "123 h", complex);
         } else if mode == "verify" {
-            
+            matrix_dunce_hat_squared_verify::<F>();
         } else {
             unreachable!()
         }
@@ -156,4 +164,74 @@ fn print_tutorial() {
     println!("\t- coupled - for algorithm visiting only eager coupled form filters");
     println!("\t- dimsort - for algorithm visiting all filters with cells sorted by dimension");
     println!("\t- both    - for running both algorithm");
+}
+
+fn matrix_dunce_hat_verify<F: Field>() {
+    let complex = matrix_dunce_hat::<F>();
+    let mut pf = PartialFilter::new(&complex);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    let fc = FilteredComplex::try_from(pf).expect("All cells should be in place");
+
+    println!("pf = {}", fc);
+    println!("height = {}", fc.depth_poset_height());
+}
+
+fn geometric_dunce_hat_verify<F: Field>() {
+    let complex = geometric_dunce_hat::<F>();
+    let mut pf = PartialFilter::new(&complex);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(2);
+    pf.push_crit(1);
+    pf.push_crit(1);
+    pf.push_crit(1);
+    pf.push_crit(8);
+    pf.push_crit(7);
+    pf.push_crit(6);
+    pf.push_crit(3);
+    pf.push_crit(4);
+    pf.push_crit(2);
+    pf.push_crit(0);
+    pf.push_crit(2);
+    pf.push_crit(0);
+    pf.push_crit(1);
+    pf.push_crit(0);
+    let fc = FilteredComplex::try_from(pf).expect("All cells should be in place");
+
+    println!("pf = {}", fc);
+    println!("height = {}", fc.depth_poset_height());
+}
+
+fn matrix_dunce_hat_squared_verify<F: Field>() {
+    let complex = matrix_dunce_hat_squared::<F>();
+    let mut pf = PartialFilter::new(&complex);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    pf.push_crit(0);
+    let fc = FilteredComplex::try_from(pf).expect("All cells should be in place");
+
+    println!("pf = {}", fc);
+    println!("height = {}", fc.depth_poset_height());
 }

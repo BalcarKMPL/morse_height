@@ -70,7 +70,6 @@ impl Searcher {
                         p_counter += 1;
                     }
 
-                    let mut c_counter = 0;
                     b.extend(pairs.iter().map(|(i1, i2)| (pf.real_idx(*i1), pf.real_idx(*i2))));
                     for crit in crits.iter().rev() {
                         if pf.not_admissible(*crit, &k) { continue; }
@@ -79,7 +78,6 @@ impl Searcher {
                         let mut k2 = k.clone();
                         k2.push(pf.real_idx(*crit));
                         stack.push((pf2, k2, b.clone()));
-                        c_counter += 1;
                     }
 
                     // this operation, along with calling rev() in two loops above
