@@ -8,9 +8,9 @@ cargo r --release name mode
 ```
 
 Where `name` is one of the:
-- `matrix_dunce_hat` which sets the complex to the from Example ?.?,
-- `geometric_dunce_hat` which sets the complex to the from Example ?.?,
-- `matrix_dunce_hat_squared` which sets the complex to the from Example ?.?.
+- `geometric_dunce_hat` which sets the complex to the from Example 3.7,
+- `matrix_dunce_hat` which sets the complex to the from Example 4.7,
+- `matrix_dunce_hat_squared` which sets the complex to the from Example 4.8.
 
 And `mode` is one of the:
 - `coupled` which uses algorithm using eager coupled filters,

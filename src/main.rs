@@ -5,8 +5,6 @@ use crate::{algebra::{Z, field::Field}, complex::{Complex, FilteredComplex, Part
 // TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO 
 // make UI for verify mode prettier
 // time all examples with the new algorithm
-// correct Example ?.? in README
-// add a paragraph in README about why we use depth poset
 // remove unused items listed by claude
 
 
