@@ -20,7 +20,7 @@ pub trait Field:
     + Sub<Self, Output = Self>
     + SubAssign
     + Div<Self, Output = Self>
-    + DivAssign
+    + DivAssign + Send + Sync
 {
     const ASSERT: Int;   // this variable is to perform some kind of asserts at compile time,
                         // see Z<N> implementation of this const

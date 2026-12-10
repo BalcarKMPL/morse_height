@@ -1,6 +1,6 @@
 use std::{fmt::Debug, str::FromStr};
 
-pub trait Etiquette: Debug + Ord + Copy + FromStr {
+pub trait Etiquette: Debug + Ord + Copy + FromStr + Send + Sync {
     fn print(&self, f: &mut impl std::fmt::Write) -> std::fmt::Result;
     fn etiquette_to_string(&self) -> String {
         let mut s = String::new();

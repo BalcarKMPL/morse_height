@@ -7,3 +7,4 @@ rust-version = "1.97.1"
 [dependencies]
 debug_print = "1.0.0"
 itertools = "0.15.0"
+rayon = "1.12.0"
