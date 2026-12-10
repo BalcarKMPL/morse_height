@@ -11,7 +11,7 @@ use crate::{algebra::field::Field, complex::{CellLabel, Complex, ComplexBuilder}
 ///   a{i}{t}      t-th arc of loop i (t = 1: v->x_i, 2: x_i->y_i, 3: y_i->v)
 ///   r{j}{t}      radial edge of 2-cell j from c_j to the t-th vertex of its boundary walk
 ///   T{j}{t}      triangle of 2-cell j between radials t and t+1
-pub fn matrix_dunce_hat_subdivided<F: Field>() -> Complex<ShortStr<3>, F> {
+pub fn krzemuch<F: Field>() -> Complex<ShortStr<3>, F> {
     let m_array = [
         [1, 1, 1],
         [1, 1, 0],

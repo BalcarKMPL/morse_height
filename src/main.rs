@@ -1,13 +1,13 @@
 #![deny(dead_code)]
 
-use crate::{algebra::{Z, field::Field}, complex::{Complex, FilteredComplex, PartialFilter, Searcher}, examples::{geometric_dunce_hat, matrix_dunce_hat, matrix_dunce_hat_squared}, helper_types::Etiquette};
+use crate::{algebra::{Z, field::Field}, complex::{Complex, FilteredComplex, PartialFilter, Searcher}, examples::{geometric_dunce_hat, matrix_dunce_hat, matrix_dunce_hat_squared, krzemuch}, helper_types::Etiquette};
 
 mod algebra;
 mod helper_types;
 mod complex;
 mod examples;
 
-const DETAILED_PRINT: bool = true;
+const DETAILED_PRINT: bool = false;
 type F = Z<2>;
 
 #[macro_export]
@@ -23,7 +23,7 @@ macro_rules! detailed_println {
 fn main() {
     let (complex_name, mode) = {
         let args = std::env::args().collect::<Vec<_>>();
-        let complex_names = ["matrix_dunce_hat", "geometric_dunce_hat", "matrix_dunce_hat_squared"];
+        let complex_names = ["matrix_dunce_hat", "geometric_dunce_hat", "matrix_dunce_hat_squared", "krzemuch"];
         let modes = ["coupled", "dimsort", "both", "verify"];
         if args.len() < 3 { 
             print_tutorial(); 
@@ -58,6 +58,21 @@ fn main() {
             both_algs("Matrix Dunce Hat", "1 s", "1 s", complex);
         } else if mode == "verify" {
             matrix_dunce_hat_verify::<F>();
+        } else {
+            unreachable!()
+        }
+    }
+
+    if complex_name == "krzemuch" {
+        let complex = krzemuch::<F>();
+        if mode == "coupled" {
+            coupled_alg("Matrix Dunce Hat", "1 s", complex);
+        } else if mode == "dimsort" {
+            dimsort_alg("Matrix Dunce Hat", "1 s", complex);
+        } else if mode == "both" {
+            both_algs("Matrix Dunce Hat", "1 s", "1 s", complex);
+        } else if mode == "verify" {
+            unreachable!()
         } else {
             unreachable!()
         }
